@@ -1,0 +1,176 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background-color: #02040b;
+  color: #f0f3ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+#game-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #1a2750, #050913 60%);
+}
+
+#ui-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+.ui-hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ui-card {
+  background: rgba(8, 11, 25, 0.72);
+  border: 1px solid rgba(89, 139, 255, 0.45);
+  box-shadow: 0 0 24px rgba(34, 104, 255, 0.35);
+  border-radius: 12px;
+  padding: 16px;
+  pointer-events: auto;
+}
+
+.ui-title {
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  color: #7ab6ff;
+}
+
+.ui-meter {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ui-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22d3ee, #8b5cf6, #f472b6);
+  transition: width 0.2s ease-out;
+}
+
+#hangar-panel {
+  max-width: 420px;
+  align-self: flex-end;
+}
+
+button {
+  background: linear-gradient(135deg, #1f8eed 0%, #7b3aed 100%);
+  border: none;
+  border-radius: 999px;
+  color: white;
+  padding: 10px 20px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  filter: grayscale(0.6);
+  cursor: not-allowed;
+}
+
+.overlay-menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(2, 5, 12, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.overlay-menu h1 {
+  font-size: 48px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 16px;
+}
+
+.overlay-menu p {
+  max-width: 480px;
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 0;
+  text-align: left;
+}
+
+.table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.toast {
+  position: absolute;
+  bottom: 32px;
+  right: 32px;
+  background: rgba(12, 183, 255, 0.2);
+  border: 1px solid rgba(12, 183, 255, 0.6);
+  color: #b5f0ff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.overlay-menu.hidden {
+  display: none;
+}
